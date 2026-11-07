@@ -411,9 +411,9 @@ namespace Fem
 
     // count interior elements, sum will yield global number of elements after
     // communication
-    for( const auto& entity : elements( gridPart_, Dune::Partitions::interior ) )
+    const auto end = gridPart_.template end<0, Dune::Interior_Partition>();
+    for( auto it = gridPart_.template begin<0, Dune::Interior_Partition>(); it != end; ++it )
     {
-      DUNE_UNUSED_PARAMETER( entity );
       ++count;
     }
 
