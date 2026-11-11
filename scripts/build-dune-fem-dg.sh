@@ -61,7 +61,7 @@ if [ "$USEVENV" == "ON" ]; then
   fi
 fi
 
-FLAGS="-O3 -DNDEBUG -funroll-loops -finline-functions -Wall -ftree-vectorize -fno-stack-protector -mtune=native"
+FLAGS="-Wall -Ofast -DNDEBUG"
 
 DUNECOREMODULES="dune-common dune-istl dune-geometry dune-grid dune-localfunctions"
 DUNEEXTMODULES="dune-alugrid dune-spgrid dune-polygongrid"
@@ -82,15 +82,12 @@ echo "\
 DUNEPATH=`pwd`
 BUILDDIR=build-cmake
 USE_CMAKE=yes
-MAKE_FLAGS=-j4
+MAKE_FLAGS=-j6
 CMAKE_FLAGS=\"-DCMAKE_CXX_FLAGS=\\\"$FLAGS\\\"  \\
  -DDUNE_ENABLE_PYTHONBINDINGS=ON \\
  -DDUNE_PYTHON_USE_VENV=$USEVENV \\
- -DADDITIONAL_PIP_PARAMS="-upgrade" \\
- -DCMAKE_LD_FLAGS=\\\"$PY_LDFLAGS\\\" \\
  -DCMAKE_POSITION_INDEPENDENT_CODE=TRUE \\
  -DDUNE_ENABLE_PYTHONMODULE_PRECOMPILE=ON \\
- -DDISABLE_DOCUMENTATION=TRUE \\
  -DCMAKE_DISABLE_FIND_PACKAGE_Vc=TRUE \\
  -DCMAKE_DISABLE_FIND_PACKAGE_LATEX=TRUE\" " > $WORKDIR/config.opts
 fi
