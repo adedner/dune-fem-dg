@@ -29,7 +29,7 @@ ubuntu-26.04-clang-21-20:
     - duneci-standard-test
   variables:
     # bug in CI clang-10-17 and clang-10-20 are mixed up
-    DUNECI_TOOLCHAIN: clang-21-20
+    DUNECI_TOOLCHAIN: clang-21-23
   tags: [duneci]
 
 ubuntu-26.04-gcc-15-20:
