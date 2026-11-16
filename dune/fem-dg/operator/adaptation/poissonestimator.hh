@@ -696,9 +696,11 @@ namespace Fem
           for (int i=HDGSpaceType::size(pOrder-2) ; i<HDGSpaceType::size(pOrder-1); ++i)
             udg[i] = 0;
           integrator.integrate( entity, udg2, eta1 ); // square of H1 norm
-          if (std::abs(eta1) < 1e-12 || std::abs(eta2) < 1e-12)
+          const double eta1_abs = eta1.infinity_norm();
+          const double eta2_abs = eta2.infinity_norm();
+          if ( eta1_abs < 1e-12 || eta2_abs < 1e-12)
           {
-            if (std::abs(eta1) < 1e-12 && std::abs(eta2) < 1e-12)
+            if (eta1_abs < 1e-12 && eta2_abs < 1e-12)
               smoothness = -1; // the solution is apparently smooth but could be
                                 // approximated with a much lower polynomial (2 order
                                 // are small) - so coarsen
